@@ -1,0 +1,23 @@
+name: Async cache lint
+on:
+  push:
+    branches: [lint-cache-shutdown]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.8.0
+          args: --new-from-rev=HEAD~3 ./cache/asynccache/...
